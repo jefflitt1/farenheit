@@ -43,6 +43,8 @@ Start a new Claude Code session and try a lookup that needs no other setup:
 | Compare US zip codes for GoodRx | The same scraping server |
 | Compare US zip codes for Amazon, Instacart, DoorDash, insurance or home services | A Playwright-based browser MCP server |
 
+**Products with stored prices:** YouTube Premium, Crunchyroll, Notion, Grammarly Premium, Monday.com Basic, Cursor Pro, Figma Professional, Loom Starter, Mailchimp Essentials, Autodesk AutoCAD LT, Vercel Pro, DigitalOcean Basic Droplet, Netlify Pro.
+
 [`.mcp.json`](.mcp.json) has a starter Firecrawl configuration.
 
 ## Usage
