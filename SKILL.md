@@ -14,7 +14,7 @@ Find out how much a product costs when searched from different countries — and
 
 ## Requirements
 
-- **Reference-data lookups** (`--cached`, and any `live: false` product before its first live check) — zero
+- **Reference-data lookups** (`--cached`, for the products in `catalog.json` that have a `reference` object) — zero
   dependencies. Pure `catalog.json`/`markets.json` lookup + arithmetic. Works with no MCP servers
   configured at all.
 - **Live scraping** (default for `live: true` products, geo-proxy for `live: false`, live discovery,
@@ -172,7 +172,7 @@ For each market in the product's `markets` array:
 
 **For `live: false` products** — these are IP-detected; route directly to Step 4c (geo-proxy). Reference data is never shown by default.
 
-**If `--cached` flag is present:** Skip Step 4c. Read `reference` object from catalog entry and display with `(ref: [date])` label. No scraping.
+**If `--cached` flag is present:** Skip Step 4c. Read `reference` object from catalog entry and display with `(ref: [date])` label. No scraping. If the entry has no `reference` object (most `live: true` products), say "No stored prices for [product]. Run it without `--cached` to check current prices (needs a web-scraping MCP server)." Never fill the gap from memory.
 
 **For `control: true` products** — display with a 🔒 label indicating no geo-pricing detected.
 
@@ -483,9 +483,9 @@ For each product with prices across markets:
   🇧🇷 Brazil      R$10.90      $2.01    -86%      🟡 Gift card · Seagm
   🇲🇽 Mexico      MX$59        $3.19    -77%      🟡 Gift card · Seagm
   🇵🇱 Poland      PLN 23.99    $6.10    -56%      🟡 Gift card · Seagm
-  🇩🇪 Germany     €10.99       $12.03   +14%  ↑   —
-  🇬🇧 UK          £11.99       $15.05   +57%  ↑   —
+  🇩🇪 Germany     €10.99       $12.03   -14%      🟡 Gift card · Seagm
   🇺🇸 US          $13.99       $13.99   —  (baseline)  —
+  🇬🇧 UK          £11.99       $15.05   +8%       —
   ──────────────────────────────────────────────────────────────────────
   💡 Cheapest: Argentina — save $13.58/mo ($163/yr)
   📡 Source: live scrape · FX: 2026-04-20
@@ -501,7 +501,7 @@ For each product with prices across markets:
 
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  farenheit ── Gaming (5 products)
+  farenheit ── Gaming (4 products)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   Product                    US Price  Best Deal          Savings
   ─────────────────────────────────────────────────────────────
@@ -525,7 +525,7 @@ For each product with prices across markets:
 After the table, add 1-2 sentences of useful context:
 - Is this a well-known geo-pricing case?
 - Any practical gotcha (e.g. "Argentina pricing requires an Argentine payment method")
-- If reference data: "Run with `--live` flag to get current prices via web scrape"
+- If reference data: "Run without `--cached` to get current prices via web scrape"
 
 ### Handling errors
 
@@ -555,16 +555,3 @@ This auto-classifies the product, derives the URL pattern, and outputs a ready-t
 4. Submit a PR to `jefflitt1/farenheit` on GitHub
 
 The FX normalization, risk scoring, and output formatting are handled by this skill — you only need accurate URLs and reference prices.
-
----
-
-## Roadmap
-
-- **v1:** International geo-pricing — 32 products, 12 markets, live scraping + reference data ✓
-- **v2a:** `--zip` mode — intra-US pricing via Playwright + Firecrawl (6 domestic products) ✓
-- **v2b:** Firecrawl geo-routing for IP-based products ✓
-- **v3:** `--portfolio`, `--add`, risk-scored output ✓
-- **v4:** Open-world mode — catalog is a cache, not a gate; live discovery for any product via Firecrawl search + geo-proxy ✓
-- **v1.3:** Geo-proxy is now always-on for `live: false` products (no `--proxy` flag); `--cached` flag for reference-data-only reads ✓
-- **v5:** `--watch` mode — price change alerts (requires Supabase persistence)
-- **v6:** `--travel` mode — Amadeus API for flight/hotel geo-pricing
